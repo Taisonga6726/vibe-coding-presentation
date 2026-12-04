@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ru" data-hero="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Портфолио вайбкодера Тани Гайдук. Сайты, интерфейсы и digital-проекты.">
+  <meta name="theme-color" content="#007e8f">
+  <title>Таня Гайдук · Вайб-кодинг моего проекта</title>
+  <script>
+    const preview = new URLSearchParams(location.search);
+    const directionFrame = preview.get('icon-frame');
+    document.documentElement.dataset.hero = 'studio';
+    document.documentElement.dataset.iconFrame =
+      directionFrame === 'pearl' || directionFrame === 'ring' ? directionFrame : 'gem';
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#intro">
+        <img class="hero-brand-mark" src="assets/hero-logo-tg.png" width="415" height="356" alt="">
+        <span>Искусство технологий</span>
+      </a>
+      <nav aria-label="Основная навигация">
+        <a href="#intro" aria-current="page">Главная</a>
+        <a href="#business">Для бизнеса</a>
+        <a href="#directions">Слайды услуг</a>
+        <a href="#services">Стоимость</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="wrap hero" id="intro" aria-labelledby="hero-title">
+      <div class="hero-studio-scene" role="img" aria-label="Таня Гайдук за столом в студии. Рядом хрустальный шар, цветы и золотые световые линии."></div>
+      <div class="hero-studio-identity">
+        <div class="hero-transcript">
+          <p>Таня Гайдук</p>
+          <p>Специалист по работе с ИИ</p>
+          <p>Искусство технологий</p>
+        </div>
+      </div>
+      <div class="hero-slice hero-identity">
+        <div class="hero-transcript">
+          <p>Таня Гайдук</p>
+          <p>Специалист по работе с ИИ</p>
+        </div>
+      </div>
+      <span class="hero-slice hero-rule" aria-hidden="true"></span>
+      <span class="hero-slice hero-vibe-label" aria-hidden="true"></span>
+      <div class="hero-studio-copy">
+        <h1 class="hero-slice hero-title" id="hero-title">
+          <span class="hero-transcript">Создаю сайты, интерфейсы и <em>digital-проекты</em></span>
+        </h1>
+        <p class="hero-slice hero-description">
+          <span class="hero-transcript">Искусство превращать идеи в цифровую реальность. Соединяю творческий подход, дизайн и возможности нейросетей. Разрабатываю решения, которые помогают бизнесу ярко и эффективно представлять идеи, продукты и услуги в digital-среде.</span>
+        </p>
+      </div>
+      <div class="hero-slice hero-formats">
+        <ul class="hero-transcript" aria-label="Направления работы">
+          <li>Сайты и лендинги</li>
+          <li>Портфолио и промо-страницы</li>
+          <li>Интерфейсы и дизайн</li>
+          <li>Digital-проекты и концепты</li>
+          <li>AI-first продукты</li>
+        </ul>
+      </div>
+      <p class="hero-slice hero-definition">
+        <span class="hero-transcript">Вайб-кодинг (англ. vibe coding, от vibe — «ощущение, атмосфера») — метод программирования, использующий большие языковые модели (LLM) и искусственный интеллект.</span>
+      </p>
+      <span class="hero-slice hero-portrait" role="img" aria-label="Таня Гайдук в бирюзовом костюме, розовой блузке и бирюзовых очках"></span>
+    </section>
+
+    <section class="wrap presentation-intro" aria-labelledby="presentation-title">
+      <p class="presentation-brand">Искусство технологий</p>
+      <h2 id="presentation-title">Вайб-кодинг моего проекта</h2>
+      <p class="presentation-author">Таня Гайдук, специалист по работе с ИИ</p>
+      <dl>
+        <div>
+          <dt>Для кого</dt>
+          <dd>Для предпринимателей, экспертов, студий и небольших команд, которым нужен сайт или веб-инструмент под конкретную задачу.</dd>
+        </div>
+        <div>
+          <dt>Для чего нужен вайб-кодинг</dt>
+          <dd>Чтобы с помощью ИИ быстро собрать рабочую версию, проверить её на практике и подготовить к запуску. Это может быть лендинг для услуги, каталог, форма заявки или калькулятор.</dd>
+        </div>
+      </dl>
+      <p class="presentation-signature">От идеи до сайта, которым можно пользоваться.</p>
+    </section>
+
+    <section class="wrap chapter" id="business" aria-labelledby="business-title">
+      <div class="chapter-lead">
+        <h2 id="business-title">Что получит бизнес от работы со мной</h2>
+      </div>
+      <ul class="landing-grid">
+        <li class="landing-card"><h3>Понятная презентация услуги</h3><p>Лендинг объясняет предложение и даёт посетителю возможность обсудить задачу или оставить заявку.</p></li>
+        <li class="landing-card"><h3>Портфолио с характером</h3><p>Работы собраны в одном месте, у каждой есть контекст и понятный путь к просмотру.</p></li>
+        <li class="landing-card"><h3>Каталог для выбора</h3><p>Посетитель может посмотреть товары или услуги, сравнить варианты и открыть нужную карточку.</p></li>
+        <li class="landing-card"><h3>Форма, квиз или калькулятор</h3><p>Человек отвечает на вопросы, получает расчёт или отправляет заявку с нужными деталями.</p></li>
+        <li class="landing-card"><h3>Рабочий онлайн-инструмент</h3><p>Мини-приложение помогает выполнить конкретную задачу, например провести интервью или собрать расчёт.</p></li>
+        <li class="landing-card"><h3>Доработка действующего сайта</h3><p>Можно добавить страницу, кнопку, форму или изменить порядок действий в существующем проекте.</p></li>
+      </ul>
+    </section>
+
+    <section class="wrap chapter" id="skills" aria-labelledby="skills-title">
+      <div class="chapter-lead"><h2 id="skills-title">На каких навыках строится результат</h2></div>
+      <ul class="landing-grid">
+        <li class="landing-card"><h3>Структура и навигация</h3><p>Продумываю порядок разделов и путь посетителя от первого экрана до нужного действия.</p></li>
+        <li class="landing-card"><h3>Визуальное оформление</h3><p>Подбираю шрифты, цвета и изображения под бренд, выстраиваю акценты на странице.</p></li>
+        <li class="landing-card"><h3>Сборка сайта с ИИ</h3><p>Собираю страницы, экраны и рабочие элементы интерфейса.</p></li>
+        <li class="landing-card"><h3>Логика веб-инструмента</h3><p>Настраиваю правила расчёта, переходы между вопросами и проверку полей.</p></li>
+        <li class="landing-card"><h3>Адаптация и доработка</h3><p>Подстраиваю интерфейс под телефон и компьютер. Могу добавить раздел или функцию в действующий сайт.</p></li>
+        <li class="landing-card"><h3>Подготовка к запуску</h3><p>Настраиваю размещение проекта и проверяю, что опубликованная ссылка открывается.</p></li>
+      </ul>
+    </section>
+
+    <section class="wrap chapter" id="process" aria-labelledby="process-title">
+      <div class="chapter-lead"><h2 id="process-title">Как бизнес получает готовый результат</h2></div>
+      <ol class="landing-grid process-grid">
+        <li class="landing-card"><h3>Знакомимся с задачей</h3><p>Обсуждаем, кто будет пользоваться проектом и что ему нужно сделать. Смотрим, какие материалы уже есть.</p></li>
+        <li class="landing-card"><h3>Согласовываем решение</h3><p>Определяем состав страниц, обязательные функции, стиль, сроки и стоимость.</p></li>
+        <li class="landing-card"><h3>Показываю рабочую версию</h3><p>Даю посмотреть проект. Проверяю кнопки, ссылки и рабочие сценарии на компьютере и телефоне, затем вношу согласованные правки.</p></li>
+        <li class="landing-card"><h3>Передаю готовый проект</h3><p>После утверждения размещаю сайт или сервис и передаю ссылку, по которой им можно пользоваться.</p></li>
+      </ol>
+    </section>
+
+    <section class="wrap chapter" id="directions" aria-labelledby="directions-title">
+      <div class="chapter-lead"><h2 id="directions-title">Услуги по вайб-кодингу</h2></div>
+      <div class="service-slides">
+        <article class="landing-card direction-card service-slide" id="service-landing" aria-labelledby="service-landing-title">
+          <header class="service-slide-header">
+            <p class="service-number">Услуга 01</p>
+            <h3 id="service-landing-title">Лендинги и промо-страницы</h3>
+            <p class="service-lead">Понятная страница для одного продукта, услуги или запуска.</p>
+          </header>
+          <dl class="service-facts">
+            <div><dt>Для кого</dt><dd>Предприниматели, эксперты, студии и небольшие команды.</dd></div>
+            <div><dt>Для чего</dt><dd>Чтобы представить предложение и дать посетителю понятный следующий шаг.</dd></div>
+            <div><dt>Задача</dt><dd>Выделить главное, ответить на вопросы и подвести к заявке или контакту.</dd></div>
+            <div><dt>Что создаю</dt><dd>Структуру и оформление страницы, блоки с преимуществами и примерами, кнопки и форму по задаче.</dd></div>
+            <div><dt>Что получает заказчик</dt><dd>Готовую страницу для компьютера и телефона. После согласования публикации — ссылку на сайт.</dd></div>
+            <div class="service-demo">
+              <dt id="demo-landing">Лендинг AI-ботов</dt>
+              <dd>
+                <video controls playsinline preload="none" poster="assets/demos/ai-bots.jpg" aria-labelledby="demo-landing">
+                  <source src="assets/demos/ai-bots.mp4" type="video/mp4">
+                </video>
+              </dd>
+            </div>
+          </dl>
+        </article>
+        <article class="landing-card direction-card service-slide" id="service-portfolio" aria-labelledby="service-portfolio-title">
+          <header class="service-slide-header">
+            <p class="service-number">Услуга 02</p>
+            <h3 id="service-portfolio-title">Портфолио и личные сайты</h3>
+            <p class="service-lead">Сайт, который знакомит с человеком, его услугами и работами.</p>
+          </header>
+          <dl class="service-facts">
+            <div><dt>Для кого</dt><dd>Эксперты, дизайнеры, креаторы и небольшие студии.</dd></div>
+            <div><dt>Для чего</dt><dd>Чтобы собрать работы в одном месте и показать свой подход потенциальным заказчикам.</dd></div>
+            <div><dt>Задача</dt><dd>Выстроить путь от знакомства до нужного кейса и контактов.</dd></div>
+            <div><dt>Что создаю</dt><dd>Главную страницу, каталог работ и карточки кейсов с текстами, изображениями или видео.</dd></div>
+            <div><dt>Что получает заказчик</dt><dd>Сайт с согласованной подборкой работ и понятным переходом к каждому кейсу.</dd></div>
+            <div class="service-demo">
+              <dt id="demo-portfolio">Сайт-портфолио «AI-видео моего проекта»</dt>
+              <dd>
+                <video controls playsinline preload="none" poster="assets/demos/neurovideo-site.jpg" aria-labelledby="demo-portfolio">
+                  <source src="assets/demos/neurovideo-site.mp4" type="video/mp4">
+                </video>
+                <details class="demo-case">
+                  <summary>Задача, функции и доработки</summary>
+                  <p><strong>Задача и аудитория.</strong> Собрать в одном месте услуги и примеры нейровидео, чтобы предприниматели и эксперты могли выбрать подходящий формат и связаться со мной.</p>
+                  <p><strong>Что сделано.</strong> Главная страница с описанием услуг и ценами, отдельная страница с видеопримерами и переходы к работам из слайдов услуг.</p>
+                  <p><strong>Что проверила и доработала.</strong> Проверила переходы к примерам и просмотр на узком экране. Для закреплённой шапки добавила учёт её высоты, чтобы при переходе она не закрывала начало раздела.</p>
+                  <p><strong>Дальше.</strong> Буду использовать сайт как портфолио и добавлять новые согласованные примеры.</p>
+                  <p><a href="https://taisonga6726.github.io/ai-video-presentation/">Открыть опубликованное портфолио по нейровидео</a></p>
+                </details>
+              </dd>
+            </div>
+          </dl>
+        </article>
+        <article class="landing-card direction-card service-slide" id="service-catalog" aria-labelledby="service-catalog-title">
+          <header class="service-slide-header">
+            <p class="service-number">Услуга 03</p>
+            <h3 id="service-catalog-title">Интерактивные каталоги</h3>
+            <p class="service-lead">Цифровая витрина, в которой удобно находить нужное.</p>
+          </header>
+          <dl class="service-facts">
+            <div><dt>Для кого</dt><dd>Мастерские, небольшие бренды, магазины и компании с несколькими услугами.</dd></div>
+            <div><dt>Для чего</dt><dd>Чтобы показывать товары, коллекции или услуги по категориям.</dd></div>
+            <div><dt>Задача</dt><dd>Дать посетителю возможность выбрать нужный вариант и быстро найти подробности.</dd></div>
+            <div><dt>Что создаю</dt><dd>Карточки, категории, навигацию, а при необходимости поиск или фильтры.</dd></div>
+            <div><dt>Что получает заказчик</dt><dd>Веб-каталог с согласованными карточками, который можно показывать покупателям.</dd></div>
+            <div class="service-demo">
+              <dt id="demo-catalog">Учебная страница-каталог «Полезные сервисы»</dt>
+              <dd>
+                <video controls playsinline preload="none" poster="assets/demos/service-catalog.jpg" aria-labelledby="demo-catalog">
+                  <source src="assets/demos/service-catalog.mp4" type="video/mp4">
+                </video>
+              </dd>
+            </div>
+          </dl>
+        </article>
+        <article class="landing-card direction-card service-slide" id="service-forms" aria-labelledby="service-forms-title">
+          <header class="service-slide-header">
+            <p class="service-number">Услуга 04</p>
+            <h3 id="service-forms-title">Квизы, формы и калькуляторы</h3>
+            <p class="service-lead">Инструменты для заявки, подбора варианта или расчёта.</p>
+          </header>
+          <dl class="service-facts">
+            <div><dt>Для кого</dt><dd>Эксперты и команды, которым нужны заявки с деталями или предварительный расчёт.</dd></div>
+            <div><dt>Для чего</dt><dd>Чтобы собрать ответы, подобрать вариант по заданным правилам или показать ориентировочную сумму.</dd></div>
+            <div><dt>Задача</dt><dd>Перевести вопросы и правила расчёта в короткий понятный сценарий.</dd></div>
+            <div><dt>Что создаю</dt><dd>Пошаговую форму, квиз или калькулятор с проверкой полей и экраном результата.</dd></div>
+            <div><dt>Что получает заказчик</dt><dd>Инструмент, в котором можно пройти сценарий, отправить заявку или получить расчёт.</dd></div>
+            <div class="service-demo">
+              <dt id="demo-forms">Учебный калькулятор стоимости AI-визуала</dt>
+              <dd>
+                <video controls playsinline preload="none" poster="assets/demos/visual-calculator.jpg" aria-labelledby="demo-forms">
+                  <source src="assets/demos/visual-calculator.mp4" type="video/mp4">
+                </video>
+              </dd>
+            </div>
+          </dl>
+        </article>
+        <article class="landing-card direction-card service-slide" id="service-apps" aria-labelledby="service-apps-title">
+          <header class="service-slide-header">
+            <p class="service-number">Услуга 05</p>
+            <h3 id="service-apps-title">Мини-приложения и генераторы</h3>
+            <p class="service-lead">Небольшие веб-инструменты для конкретного рабочего процесса.</p>
+          </header>
+          <dl class="service-facts">
+            <div><dt>Для кого</dt><dd>Предприниматели, исследователи, преподаватели и специалисты с повторяющимися задачами.</dd></div>
+            <div><dt>Для чего</dt><dd>Чтобы вести интервью, собирать результат по шаблону или готовить запрос для нейросети.</dd></div>
+            <div><dt>Задача</dt><dd>Разложить процесс на шаги и собрать его в одном удобном интерфейсе.</dd></div>
+            <div><dt>Что создаю</dt><dd>Сценарий, поля ввода, подсказки и экран результата. Сохранение или экспорт добавляю по согласованной задаче.</dd></div>
+            <div><dt>Что получает заказчик</dt><dd>Рабочее мини-приложение и возможность пройти весь основной сценарий в браузере.</dd></div>
+            <div class="service-demo">
+              <dt id="demo-apps">CustDev Navigator — демонстрация навигатора интервью</dt>
+              <dd>
+                <video controls playsinline preload="none" poster="assets/demos/custdev.jpg" aria-labelledby="demo-apps">
+                  <source src="assets/demos/custdev.mp4" type="video/mp4">
+                </video>
+              </dd>
+            </div>
+          </dl>
+        </article>
+        <article class="landing-card direction-card service-slide" id="service-interfaces" aria-labelledby="service-interfaces-title">
+          <header class="service-slide-header">
+            <p class="service-number">Услуга 06</p>
+            <h3 id="service-interfaces-title">Интерфейсы и спецпроекты</h3>
+            <p class="service-lead">Рабочая первая версия новой идеи или точечная доработка сайта.</p>
+          </header>
+          <dl class="service-facts">
+            <div><dt>Для кого</dt><dd>Авторы цифровых продуктов, независимые специалисты и небольшие команды.</dd></div>
+            <div><dt>Для чего</dt><dd>Чтобы проверить идею на практике, показать её команде или улучшить существующий сайт.</dd></div>
+            <div><dt>Задача</dt><dd>Выбрать, какие экраны и действия нужны для первого показа или доработки.</dd></div>
+            <div><dt>Что создаю</dt><dd>Кликабельные экраны, промо-страницу или согласованный раздел с нужной логикой и переходами.</dd></div>
+            <div><dt>Что получает заказчик</dt><dd>Версию для просмотра и проверки основных действий на компьютере и телефоне.</dd></div>
+            <div class="service-demo">
+              <dt id="demo-interfaces">Учебная веб-презентация проекта Александры Брагинской</dt>
+              <dd>
+                <video controls playsinline preload="none" poster="assets/demos/web-presentation.jpg" aria-labelledby="demo-interfaces">
+                  <source src="assets/demos/web-presentation.mp4" type="video/mp4">
+                </video>
+              </dd>
+            </div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap chapter" id="services" aria-labelledby="services-title">
+      <div class="chapter-lead">
+        <h2 id="services-title">Услуги и стоимость</h2>
+        <p>Ориентиры по стоимости для разных форматов. Точную сумму определяем после обсуждения задачи.</p>
+      </div>
+      <dl class="about-grid service-prices">
+        <div class="landing-card"><dt>Одностраничный сайт или лендинг</dt><dd>от 15&nbsp;000 ₽</dd></div>
+        <div class="landing-card"><dt>Квиз или онлайн-калькулятор</dt><dd>от 10&nbsp;000 ₽</dd></div>
+        <div class="landing-card"><dt>Интерактивный каталог</dt><dd>от 15&nbsp;000 ₽</dd></div>
+        <div class="landing-card"><dt>Мини-приложение или генератор</dt><dd>от 20&nbsp;000 ₽</dd></div>
+        <div class="landing-card service-package"><dt>Онлайн-инструмент для бизнеса под ключ</dt><dd>от 50&nbsp;000 ₽</dd></div>
+      </dl>
+      <p class="price-note">Стоимость зависит от сложности проекта, количества функций, интеграций и объёма доработок.</p>
+    </section>
+
+    <section class="wrap chapter" aria-labelledby="tools-title">
+      <div class="chapter-lead"><h2 id="tools-title">Инструменты</h2></div>
+      <p class="tools-inline">ChatGPT · Codex · Claude · Gemini · DeepSeek · Perplexity · Grok · Cursor · Lovable · HTML / CSS / JavaScript · GitHub · Remotion · <a href="https://kodacode.ru/">KodaCode</a> · <a href="https://giga.chat/">ГигаЧат</a> · <a href="https://yandex.ru/jobs/services/ya-gpt/">YandexGPT</a> · <a href="https://aistudio.yandex.ru/">Yandex AI Studio</a></p>
+    </section>
+
+  </main>
+  <footer class="wrap section contact" id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Обсудим ваш проект</h2>
+    <p class="contact-intro">Расскажите, какой сайт или инструмент вам нужен и для кого. Обсудим идею, стиль и состав работ.</p>
+    <section class="contact-directions" aria-labelledby="contact-directions-title">
+      <h3 id="contact-directions-title">Дополнительные направления</h3>
+      <ul>
+        <li><span class="direction-icon direction-icon--design" aria-hidden="true"></span><span>AI-дизайн и визуалы</span></li>
+        <li><span class="direction-icon direction-icon--documents" aria-hidden="true"></span><span>Тексты и документы</span></li>
+        <li><span class="direction-icon direction-icon--automation" aria-hidden="true"></span><span>GPT-плагины и автоматизация</span></li>
+        <li><span class="direction-icon direction-icon--analysis" aria-hidden="true"></span><span>Анализ интервью и цифровые решения</span></li>
+        <li><span class="direction-icon direction-icon--music" aria-hidden="true"></span><span>AI-музыка и озвучка</span></li>
+        <li><a href="https://taisonga6726.github.io/ai-video-presentation/"><span class="direction-icon direction-icon--video" aria-hidden="true"></span><span>Нейровидео</span></a></li>
+      </ul>
+    </section>
+    <div class="contact-icons">
+      <a href="https://t.me/taisonga"><span class="contact-glyph contact-glyph--telegram" aria-hidden="true"></span><span>Telegram</span></a>
+      <a href="https://max.ru/id651100512203_biz"><span class="contact-glyph contact-glyph--max" aria-hidden="true"></span><span>MAX</span></a>
+      <a href="https://vk.com/taisonga"><span class="contact-glyph contact-glyph--vk" aria-hidden="true"></span><span>ВКонтакте</span></a>
+      <a href="mailto:art6726_taisonga@vk.com"><span class="contact-glyph contact-glyph--mail" aria-hidden="true"></span><span>E-mail</span></a>
+    </div>
+    <p class="contact-motto">Эстетика · Технологии · Практика · Вдохновение · Ваш результат</p>
+  </footer>
+<div id="splash-cursor-root" aria-hidden="true"
+  data-sim-resolution="128"
+  data-dye-resolution="960"
+  data-density-dissipation="3.5"
+  data-velocity-dissipation="2"
+  data-pressure="0.1"
+  data-pressure-iterations="20"
+  data-curl="3"
+  data-splat-radius="0.2"
+  data-splat-force="6000"
+  data-shading="true"
+  data-color-update-speed="10"
+  data-back-r="0" data-back-g="0.49" data-back-b="0.56"
+  data-transparent="true"
+  >
+  <canvas id="splash-cursor-canvas"></canvas>
+</div>
+<script src="js/splash-cursor.js"></script>
+</body>
+</html>
