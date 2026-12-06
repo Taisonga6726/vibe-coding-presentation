@@ -1,0 +1,14 @@
+{
+  "name": "vibe-hero-motion-draft",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio studio.jsx --no-open --port=3149"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.534",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "remotion": "4.0.534"
+  }
+}
