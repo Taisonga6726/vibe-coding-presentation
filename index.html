@@ -1097,7 +1097,7 @@ nav a:hover { color: var(--aqua); }
 }
 .service-slide.landing-card p, .service-slide .service-facts { color: #102f37; }
 .service-slide .service-number, .service-slide .service-facts dt { color: #6f1542; }
-#service-landing .service-number { color: #6f1542; }
+.service-slide.service-works-card .service-number { color: #6f1542; }
 .service-slide .service-demo dt { color: #053d46; }
 .service-slide h3 { font-size: clamp(2rem, 4.3vw, 3.7rem); line-height: 1.08; text-wrap: balance; }
 .service-slide .service-lead { font-size: clamp(1rem, 1.7vw, 1.25rem); }
@@ -1157,15 +1157,15 @@ nav a:hover { color: var(--aqua); }
 .demo-case p { font-size: inherit; }
 .demo-case a { color: #075866; text-underline-offset: 3px; }
 
-#service-landing {
+.service-slide.service-works-card {
   --card-fixed-polish: none;
   isolation: isolate;
   aspect-ratio: auto;
   row-gap: clamp(16px, 2vw, 24px);
-  padding-block: clamp(20px, 2.8vw, 38px);
+  padding-block: clamp(20px, 2.8vw, 38px) clamp(20px, 2.05vw, 30px);
 }
 
-#service-01-reflection {
+.service-reflection {
   position: absolute;
   z-index: -2;
   inset: 0;
@@ -1176,8 +1176,8 @@ nav a:hover { color: var(--aqua); }
   pointer-events: none;
 }
 
-#service-landing.has-original-reflection #service-01-reflection { opacity: .06; }
-#service-01-reflection .reflective-card__body { transform: none; }
+.service-slide.service-works-card.has-original-reflection .service-reflection { opacity: .06; }
+.service-reflection .reflective-card__body { transform: none; }
 
 @property --service-sweep-position {
   syntax: "<percentage>";
@@ -1185,7 +1185,7 @@ nav a:hover { color: var(--aqua); }
   initial-value: 44%;
 }
 
-#service-landing::before {
+.service-slide.service-works-card::before {
   --service-sweep-position: var(--reflect-pass-x, 44%);
   --service-glint-width: clamp(44px, 8vw, 96px);
   content: "";
@@ -1206,25 +1206,25 @@ nav a:hover { color: var(--aqua); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  #service-landing {
+  .service-slide.service-works-card {
     transform: perspective(1050px) rotateX(var(--reflect-tilt-x, 0deg))
       rotateY(var(--reflect-tilt-y, 0deg)) translateZ(var(--reflect-lift, 0px));
     transition: transform .38s ease-out, box-shadow .42s ease-out;
   }
 
-  #service-landing::before { transition: opacity .25s ease, --service-sweep-position .18s ease-out; }
-  #service-landing.is-reflecting {
+  .service-slide.service-works-card::before { transition: opacity .25s ease, --service-sweep-position .18s ease-out; }
+  .service-slide.service-works-card.is-reflecting {
     transition-duration: .16s, .28s;
     box-shadow:
       inset 0 4px 8px #fffefaeb, inset 0 -8px 22px #91887b55,
       var(--reflect-shadow-x, 0px) var(--reflect-shadow-y, 24px) 42px #012e398c,
       0 7px 14px #012e3940;
   }
-  #service-landing.is-reflecting::before { opacity: 1; }
+  .service-slide.service-works-card.is-reflecting::before { opacity: 1; }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  #service-landing.is-reflecting::before {
+  .service-slide.service-works-card.is-reflecting::before {
     animation: service-light-pass 1.45s ease-in-out;
   }
 }
@@ -1234,41 +1234,48 @@ nav a:hover { color: var(--aqua); }
   to { --service-sweep-position: 112%; }
 }
 
-#service-landing .service-facts {
+.service-content {
   --service-fact-gap: clamp(14px, 1.5vw, 20px);
-  row-gap: var(--service-fact-gap);
+  --service-column-gap: clamp(24px, 4vw, 56px);
+  display: grid;
+  gap: var(--service-fact-gap);
 }
 
-@media (min-width: 651px) {
-  #service-landing .service-facts {
-    --service-column-gap: clamp(24px, 4vw, 56px);
-    display: flow-root;
-  }
+.service-slide.service-works-card .service-facts { row-gap: var(--service-fact-gap); }
+.service-slide.service-works-card .service-result { grid-template-columns: minmax(0, 1fr); }
 
-  #service-landing .service-facts > div {
+@media (min-width: 651px) {
+  .service-slide.service-works-card .service-facts:not(.service-result) { display: flow-root; }
+
+  .service-slide.service-works-card .service-result .service-works {
+    justify-self: end;
     width: calc((100% - var(--service-column-gap)) / 2);
   }
 
-  #service-landing .service-facts > div:nth-child(odd) {
+  .service-slide.service-works-card .service-facts:not(.service-result) > div {
+    width: calc((100% - var(--service-column-gap)) / 2);
+  }
+
+  .service-slide.service-works-card .service-facts:not(.service-result) > div:nth-child(odd) {
     float: left;
     clear: left;
   }
 
-  #service-landing .service-facts > div:nth-child(even) {
+  .service-slide.service-works-card .service-facts:not(.service-result) > div:nth-child(even) {
     float: right;
     clear: right;
   }
 
-  #service-landing .service-facts > div:nth-child(n + 3) {
+  .service-slide.service-works-card .service-facts:not(.service-result) > div:nth-child(n + 3) {
     margin-block-start: var(--service-fact-gap);
   }
 
-  #service-landing .service-facts > div:not(.service-works) > dd {
+  .service-slide.service-works-card .service-facts > div:not(.service-works) > dd {
     text-wrap: balance;
   }
 }
 
-#service-landing .service-facts > div:not(.service-works) > dd {
+.service-slide.service-works-card .service-facts > div:not(.service-works) > dd {
   font-size: clamp(1rem, 1.25vw, 1.06rem);
 }
 
@@ -1596,146 +1603,167 @@ nav a:hover { color: var(--aqua); }
     <section class="wrap chapter" id="directions" aria-labelledby="directions-title">
       <div class="chapter-lead"><h2 id="directions-title">Услуги по вайб-кодингу</h2></div>
       <div class="service-slides">
-        <article class="landing-card direction-card service-slide" id="service-landing" aria-labelledby="service-landing-title">
-          <div id="service-01-reflection" aria-hidden="true"></div>
+        <article class="landing-card direction-card service-slide service-works-card" id="service-landing" aria-labelledby="service-landing-title">
+          <div id="service-01-reflection" class="service-reflection" aria-hidden="true"></div>
           <header class="service-slide-header">
             <p class="service-number">Услуга 01</p>
             <h3 id="service-landing-title">Сайты, лендинги и портфолио</h3>
             <p class="service-lead">Профессиональное представление бизнеса, продуктов, услуг и личных брендов в цифровой среде.</p>
           </header>
-          <dl class="service-facts">
-            <div><dt>Для кого</dt><dd>Предприниматели, компании малого и среднего бизнеса, производители, товарные бренды, эксперты, консультанты, творческие специалисты и образовательные проекты.</dd></div>
-            <div><dt>Для чего</dt><dd>Для продвижения продуктов и услуг, запуска рекламных кампаний, развития личных и корпоративных брендов, демонстрации профессиональных компетенций и привлечения потенциальных клиентов.</dd></div>
-            <div><dt>Задача</dt><dd>Раскрыть ценность коммерческого предложения, сформировать доверие к компании или специалисту, выстроить пользовательский сценарий от знакомства с продуктом до целевого действия.</dd></div>
-            <div><dt>Что создаю</dt><dd>Сайты-визитки, лендинги, промостраницы, персональные сайты и интерактивные портфолио. Разрабатываю маркетинговую структуру, контент, индивидуальный дизайн, навигацию и согласованную функциональность.</dd></div>
-            <div><dt>Что получает заказчик</dt><dd>Готовый веб-ресурс с индивидуальным дизайном, профессиональным контентом и функциональностью, соответствующей задачам бизнеса. Адаптацию под компьютер и мобильные устройства, ссылку на опубликованный проект.</dd></div>
-            <div class="service-demo service-works">
-              <dt class="service-works-label">Примеры работ</dt>
-              <dd>
-                <a class="service-works-link" href="works.html">
-                  Посмотреть работы <span aria-hidden="true">→</span>
-                </a>
-              </dd>
-            </div>
-          </dl>
+          <div class="service-content">
+            <dl class="service-facts">
+              <div><dt>Для кого</dt><dd>Предприниматели, компании малого и среднего бизнеса, производители, товарные бренды, эксперты, консультанты, творческие специалисты и образовательные проекты.</dd></div>
+              <div><dt>Для чего</dt><dd>Для продвижения продуктов и услуг, запуска рекламных кампаний, развития личных и корпоративных брендов, демонстрации профессиональных компетенций и привлечения потенциальных клиентов.</dd></div>
+              <div><dt>Задача</dt><dd>Раскрыть ценность коммерческого предложения, сформировать доверие к компании или специалисту, выстроить пользовательский сценарий от знакомства с продуктом до целевого действия.</dd></div>
+              <div><dt>Что создаю</dt><dd>Сайты-визитки, лендинги, промостраницы, персональные сайты и интерактивные портфолио. Разрабатываю маркетинговую структуру, контент, индивидуальный дизайн, навигацию и согласованную функциональность.</dd></div>
+            </dl>
+            <dl class="service-facts service-result">
+              <div><dt>Что получает заказчик</dt><dd>Готовый веб-ресурс с индивидуальным дизайном, профессиональным контентом и функциональностью, соответствующей задачам бизнеса. Адаптацию под компьютер и мобильные устройства, ссылку на опубликованный проект.</dd></div>
+              <div class="service-demo service-works">
+                <dt class="service-works-label">Примеры работ</dt>
+                <dd>
+                  <a class="service-works-link" href="works.html">
+                    Посмотреть работы <span aria-hidden="true">→</span>
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
         </article>
-        <article class="landing-card direction-card service-slide" id="service-portfolio" aria-labelledby="service-portfolio-title">
+        <article class="landing-card direction-card service-slide service-works-card" id="service-portfolio" aria-labelledby="service-portfolio-title">
+          <div class="service-reflection" aria-hidden="true"></div>
           <header class="service-slide-header">
             <p class="service-number">Услуга 02</p>
-            <h3 id="service-portfolio-title">Портфолио и личные сайты</h3>
-            <p class="service-lead">Сайт, который знакомит с человеком, его услугами и работами.</p>
+            <h3 id="service-portfolio-title">Интерактивные каталоги и цифровые витрины</h3>
+            <p class="service-lead">Цифровая презентация ассортимента, продуктовых линеек, коллекций и услуг с функциональными возможностями для сопровождения продаж.</p>
           </header>
-          <dl class="service-facts">
-            <div><dt>Для кого</dt><dd>Эксперты, дизайнеры, креаторы и небольшие студии.</dd></div>
-            <div><dt>Для чего</dt><dd>Чтобы собрать работы в одном месте и показать свой подход потенциальным заказчикам.</dd></div>
-            <div><dt>Задача</dt><dd>Выстроить путь от знакомства до нужного кейса и контактов.</dd></div>
-            <div><dt>Что создаю</dt><dd>Главную страницу, каталог работ и карточки кейсов с текстами, изображениями или видео.</dd></div>
-            <div><dt>Что получает заказчик</dt><dd>Сайт с согласованной подборкой работ и понятным переходом к каждому кейсу.</dd></div>
-            <div class="service-demo">
-              <dt id="demo-portfolio">Сайт-портфолио «AI-видео моего проекта»</dt>
-              <dd>
-                <video controls playsinline preload="none" poster="assets/demos/neurovideo-site.jpg" aria-labelledby="demo-portfolio">
-                  <source src="assets/demos/neurovideo-site.mp4" type="video/mp4">
-                </video>
-                <details class="demo-case">
-                  <summary>Задача, функции и доработки</summary>
-                  <p><strong>Задача и аудитория.</strong> Собрать в одном месте услуги и примеры нейровидео, чтобы предприниматели и эксперты могли выбрать подходящий формат и связаться со мной.</p>
-                  <p><strong>Что сделано.</strong> Главная страница с описанием услуг и ценами, отдельная страница с видеопримерами и переходы к работам из слайдов услуг.</p>
-                  <p><strong>Что проверила и доработала.</strong> Проверила переходы к примерам и просмотр на узком экране. Для закреплённой шапки добавила учёт её высоты, чтобы при переходе она не закрывала начало раздела.</p>
-                  <p><strong>Дальше.</strong> Буду использовать сайт как портфолио и добавлять новые согласованные примеры.</p>
-                  <p><a href="https://taisonga6726.github.io/ai-video-presentation/">Открыть опубликованное портфолио по нейровидео</a></p>
-                </details>
-              </dd>
-            </div>
-          </dl>
+          <div class="service-content">
+            <dl class="service-facts">
+              <div><dt>Для кого</dt><dd>Производители, товарные бренды, предприятия розничной и оптовой торговли, интернет-магазины, шоурумы, дизайнерские студии, мастера и компании сферы услуг.</dd></div>
+              <div><dt>Для чего</dt><dd>Для продвижения продукции, презентации новых коллекций, информирования покупателей, демонстрации ассортимента и коммерческих предложений, взаимодействия с клиентами и деловыми партнёрами.</dd></div>
+              <div><dt>Задача</dt><dd>Представить ассортимент в соответствии с позиционированием бренда, раскрыть особенности и характеристики продукции, упростить поиск, сравнение и выбор товаров или услуг.</dd></div>
+              <div><dt>Что создаю</dt><dd>Интерактивные каталоги, цифровые витрины, электронные прайс-листы, презентации коллекций, карточки товаров и услуг. Разрабатываю индивидуальный дизайн, структуру категорий, навигацию, визуальный контент, функции поиска, фильтрации и подбора продукции в соответствии с задачами проекта.</dd></div>
+            </dl>
+            <dl class="service-facts service-result">
+              <div><dt>Что получает заказчик</dt><dd>Готовый цифровой каталог с индивидуальным оформлением, удобной навигацией и согласованной функциональностью, адаптированный для компьютеров и мобильных устройств. Инструмент для презентации ассортимента, сопровождения продаж и коммерческой коммуникации с покупателями и партнёрами.</dd></div>
+              <div class="service-demo service-works">
+                <dt class="service-works-label">Примеры работ</dt>
+                <dd>
+                  <a class="service-works-link" href="works.html">
+                    Посмотреть работы <span aria-hidden="true">→</span>
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
         </article>
-        <article class="landing-card direction-card service-slide" id="service-catalog" aria-labelledby="service-catalog-title">
+        <article class="landing-card direction-card service-slide service-works-card" id="service-catalog" aria-labelledby="service-catalog-title">
+          <div class="service-reflection" aria-hidden="true"></div>
           <header class="service-slide-header">
             <p class="service-number">Услуга 03</p>
-            <h3 id="service-catalog-title">Интерактивные каталоги</h3>
-            <p class="service-lead">Цифровая витрина, в которой удобно находить нужное.</p>
+            <h3 id="service-catalog-title">Квизы, формы, тесты и онлайн-калькуляторы</h3>
+            <p class="service-lead">Интерактивные инструменты для автоматизации расчётов, сбора данных и обработки клиентских запросов.</p>
           </header>
-          <dl class="service-facts">
-            <div><dt>Для кого</dt><dd>Мастерские, небольшие бренды, магазины и компании с несколькими услугами.</dd></div>
-            <div><dt>Для чего</dt><dd>Чтобы показывать товары, коллекции или услуги по категориям.</dd></div>
-            <div><dt>Задача</dt><dd>Дать посетителю возможность выбрать нужный вариант и быстро найти подробности.</dd></div>
-            <div><dt>Что создаю</dt><dd>Карточки, категории, навигацию, а при необходимости поиск или фильтры.</dd></div>
-            <div><dt>Что получает заказчик</dt><dd>Веб-каталог с согласованными карточками, который можно показывать покупателям.</dd></div>
-            <div class="service-demo">
-              <dt id="demo-catalog">Учебная страница-каталог «Полезные сервисы»</dt>
-              <dd>
-                <video controls playsinline preload="none" poster="assets/demos/service-catalog.jpg" aria-labelledby="demo-catalog">
-                  <source src="assets/demos/service-catalog.mp4" type="video/mp4">
-                </video>
-              </dd>
-            </div>
-          </dl>
+          <div class="service-content">
+            <dl class="service-facts">
+              <div><dt>Для кого</dt><dd>Предприниматели, торговые и сервисные компании, отделы продаж, эксперты, консультанты, маркетологи и образовательные проекты.</dd></div>
+              <div><dt>Для чего</dt><dd>Для предварительной оценки стоимости заказа, формирования смет, приёма заявок, выявления потребностей клиентов, проведения опросов и оценки знаний.</dd></div>
+              <div><dt>Задача</dt><dd>Сократить объём ручных операций, систематизировать получение информации и обеспечить самостоятельное прохождение пользователем заданного сценария.</dd></div>
+              <div><dt>Что создаю</dt><dd>Онлайн-калькуляторы, конструкторы смет, пошаговые квизы, диагностические опросники, тесты и формы заявок. Разрабатываю алгоритмы вычислений, условия переходов между вопросами, логику формирования результатов и индивидуальный интерфейс.</dd></div>
+            </dl>
+            <dl class="service-facts service-result">
+              <div><dt>Что получает заказчик</dt><dd>Готовый веб-инструмент с настроенными алгоритмами и адаптивным интерфейсом, доступный по ссылке для самостоятельного использования или размещения на сайте.</dd></div>
+              <div class="service-demo service-works">
+                <dt class="service-works-label">Примеры работ</dt>
+                <dd>
+                  <a class="service-works-link" href="works.html">
+                    Посмотреть работы <span aria-hidden="true">→</span>
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
         </article>
-        <article class="landing-card direction-card service-slide" id="service-forms" aria-labelledby="service-forms-title">
+        <article class="landing-card direction-card service-slide service-works-card" id="service-forms" aria-labelledby="service-forms-title">
+          <div class="service-reflection" aria-hidden="true"></div>
           <header class="service-slide-header">
             <p class="service-number">Услуга 04</p>
-            <h3 id="service-forms-title">Квизы, формы и калькуляторы</h3>
-            <p class="service-lead">Инструменты для заявки, подбора варианта или расчёта.</p>
+            <h3 id="service-forms-title">Цифровые документы и интерактивные презентации</h3>
+            <p class="service-lead">Разработка деловых, маркетинговых, аналитических и образовательных материалов в цифровом формате.</p>
           </header>
-          <dl class="service-facts">
-            <div><dt>Для кого</dt><dd>Эксперты и команды, которым нужны заявки с деталями или предварительный расчёт.</dd></div>
-            <div><dt>Для чего</dt><dd>Чтобы собрать ответы, подобрать вариант по заданным правилам или показать ориентировочную сумму.</dd></div>
-            <div><dt>Задача</dt><dd>Перевести вопросы и правила расчёта в короткий понятный сценарий.</dd></div>
-            <div><dt>Что создаю</dt><dd>Пошаговую форму, квиз или калькулятор с проверкой полей и экраном результата.</dd></div>
-            <div><dt>Что получает заказчик</dt><dd>Инструмент, в котором можно пройти сценарий, отправить заявку или получить расчёт.</dd></div>
-            <div class="service-demo">
-              <dt id="demo-forms">Учебный калькулятор стоимости AI-визуала</dt>
-              <dd>
-                <video controls playsinline preload="none" poster="assets/demos/visual-calculator.jpg" aria-labelledby="demo-forms">
-                  <source src="assets/demos/visual-calculator.mp4" type="video/mp4">
-                </video>
-              </dd>
-            </div>
-          </dl>
+          <div class="service-content">
+            <dl class="service-facts">
+              <div><dt>Для кого</dt><dd>Предприниматели, руководители компаний, эксперты, консультанты, маркетологи, преподаватели и профессиональные команды.</dd></div>
+              <div><dt>Для чего</dt><dd>Для проведения коммерческих переговоров, презентации продуктов и проектов, подготовки отчётности, передачи экспертной информации, обучения клиентов и сотрудников.</dd></div>
+              <div><dt>Задача</dt><dd>Преобразовать информационные материалы в профессиональный цифровой документ, обеспечить наглядность данных, удобство восприятия и практического использования.</dd></div>
+              <div><dt>Что создаю</dt><dd>Коммерческие предложения, HTML-презентации, гайды, чек-листы, инструкции, сметы, аналитические отчёты, методические материалы и бренд-документы. Разрабатываю структуру, содержание, индивидуальное оформление, интерактивную навигацию, таблицы, диаграммы и элементы визуализации данных.</dd></div>
+            </dl>
+            <dl class="service-facts service-result">
+              <div><dt>Что получает заказчик</dt><dd>Готовый цифровой документ в фирменном стиле с согласованной функциональностью, возможностью просмотра в браузере, распространения по ссылке или сохранения в PDF — в зависимости от выбранного формата.</dd></div>
+              <div class="service-demo service-works">
+                <dt class="service-works-label">Примеры работ</dt>
+                <dd>
+                  <a class="service-works-link" href="works.html">
+                    Посмотреть работы <span aria-hidden="true">→</span>
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
         </article>
-        <article class="landing-card direction-card service-slide" id="service-apps" aria-labelledby="service-apps-title">
+        <article class="landing-card direction-card service-slide service-works-card" id="service-apps" aria-labelledby="service-apps-title">
+          <div class="service-reflection" aria-hidden="true"></div>
           <header class="service-slide-header">
             <p class="service-number">Услуга 05</p>
-            <h3 id="service-apps-title">Мини-приложения и генераторы</h3>
-            <p class="service-lead">Небольшие веб-инструменты для конкретного рабочего процесса.</p>
+            <h3 id="service-apps-title">Веб-сервисы и приложения</h3>
+            <p class="service-lead">Разработка прикладных цифровых инструментов для автоматизации бизнес-процессов, профессиональной деятельности и решения индивидуальных задач.</p>
           </header>
-          <dl class="service-facts">
-            <div><dt>Для кого</dt><dd>Предприниматели, исследователи, преподаватели и специалисты с повторяющимися задачами.</dd></div>
-            <div><dt>Для чего</dt><dd>Чтобы вести интервью, собирать результат по шаблону или готовить запрос для нейросети.</dd></div>
-            <div><dt>Задача</dt><dd>Разложить процесс на шаги и собрать его в одном удобном интерфейсе.</dd></div>
-            <div><dt>Что создаю</dt><dd>Сценарий, поля ввода, подсказки и экран результата. Сохранение или экспорт добавляю по согласованной задаче.</dd></div>
-            <div><dt>Что получает заказчик</dt><dd>Рабочее мини-приложение и возможность пройти весь основной сценарий в браузере.</dd></div>
-            <div class="service-demo">
-              <dt id="demo-apps">CustDev Navigator — демонстрация навигатора интервью</dt>
-              <dd>
-                <video controls playsinline preload="none" poster="assets/demos/custdev.jpg" aria-labelledby="demo-apps">
-                  <source src="assets/demos/custdev.mp4" type="video/mp4">
-                </video>
-              </dd>
-            </div>
-          </dl>
+          <div class="service-content">
+            <dl class="service-facts">
+              <div><dt>Для кого</dt><dd>Предприниматели, руководители, специалисты различных отраслей, маркетологи, аналитики, консультанты, образовательные и творческие проекты, частные пользователи.</dd></div>
+              <div><dt>Для чего</dt><dd>Для автоматизации повторяющихся операций, обработки информации, систематизации данных, подготовки материалов и выполнения специализированных рабочих задач.</dd></div>
+              <div><dt>Задача</dt><dd>Перевести трудоёмкие ручные операции в цифровой формат, объединить необходимые функции в одном интерфейсе и упростить выполнение повседневных задач.</dd></div>
+              <div><dt>Что создаю</dt><dd>Прикладные веб-инструменты, генераторы, конструкторы, интерактивные навигаторы, дашборды и простые веб-приложения. Разрабатываю функциональную логику, пользовательские сценарии и интерфейсы под конкретную задачу.</dd></div>
+            </dl>
+            <dl class="service-facts service-result">
+              <div><dt>Что получает заказчик</dt><dd>Специализированный цифровой инструмент с согласованным набором функций, адаптивным интерфейсом и доступом через веб-браузер для самостоятельного использования в бизнесе, профессиональной деятельности или личных целях.</dd></div>
+              <div class="service-demo service-works">
+                <dt class="service-works-label">Примеры работ</dt>
+                <dd>
+                  <a class="service-works-link" href="works.html">
+                    Посмотреть работы <span aria-hidden="true">→</span>
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
         </article>
-        <article class="landing-card direction-card service-slide" id="service-interfaces" aria-labelledby="service-interfaces-title">
+        <article class="landing-card direction-card service-slide service-works-card" id="service-interfaces" aria-labelledby="service-interfaces-title">
+          <div class="service-reflection" aria-hidden="true"></div>
           <header class="service-slide-header">
             <p class="service-number">Услуга 06</p>
-            <h3 id="service-interfaces-title">Интерфейсы и спецпроекты</h3>
-            <p class="service-lead">Рабочая первая версия новой идеи или точечная доработка сайта.</p>
+            <h3 id="service-interfaces-title">Демо-студии и цифровые прототипы</h3>
+            <p class="service-lead">Разработка демонстрационных интерфейсов и интерактивных моделей будущих цифровых продуктов.</p>
           </header>
-          <dl class="service-facts">
-            <div><dt>Для кого</dt><dd>Авторы цифровых продуктов, независимые специалисты и небольшие команды.</dd></div>
-            <div><dt>Для чего</dt><dd>Чтобы проверить идею на практике, показать её команде или улучшить существующий сайт.</dd></div>
-            <div><dt>Задача</dt><dd>Выбрать, какие экраны и действия нужны для первого показа или доработки.</dd></div>
-            <div><dt>Что создаю</dt><dd>Кликабельные экраны, промо-страницу или согласованный раздел с нужной логикой и переходами.</dd></div>
-            <div><dt>Что получает заказчик</dt><dd>Версию для просмотра и проверки основных действий на компьютере и телефоне.</dd></div>
-            <div class="service-demo">
-              <dt id="demo-interfaces">Учебная веб-презентация проекта Александры Брагинской</dt>
-              <dd>
-                <video controls playsinline preload="none" poster="assets/demos/web-presentation.jpg" aria-labelledby="demo-interfaces">
-                  <source src="assets/demos/web-presentation.mp4" type="video/mp4">
-                </video>
-              </dd>
-            </div>
-          </dl>
+          <div class="service-content">
+            <dl class="service-facts">
+              <div><dt>Для кого</dt><dd>Предприниматели, авторы бизнес-идей, стартапы, продуктовые и маркетинговые команды, креативные студии, образовательные и инновационные проекты.</dd></div>
+              <div><dt>Для чего</dt><dd>Для презентации новых концепций, демонстрации возможностей цифрового продукта, проверки продуктовых гипотез, представления проектов потенциальным заказчикам и партнёрам.</dd></div>
+              <div><dt>Задача</dt><dd>Воплотить идею в интерактивном прототипе, продемонстрировать предполагаемую функциональность и проверить пользовательские сценарии до перехода к полноценной разработке.</dd></div>
+              <div><dt>Что создаю</dt><dd>Демонстрационные AI-студии, интерфейсы чат-ботов, кликабельные прототипы, модели личных кабинетов и цифровых сервисов. В перспективе — прототипы игровых, образовательных, творческих и персональных приложений.</dd></div>
+            </dl>
+            <dl class="service-facts service-result">
+              <div><dt>Что получает заказчик</dt><dd>Демонстрационный цифровой продукт с индивидуальным дизайном, реализованными пользовательскими сценариями и согласованной функциональностью для презентации, тестирования концепции и определения дальнейших этапов разработки.</dd></div>
+              <div class="service-demo service-works">
+                <dt class="service-works-label">Примеры работ</dt>
+                <dd>
+                  <a class="service-works-link" href="works.html">
+                    Посмотреть работы <span aria-hidden="true">→</span>
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
         </article>
       </div>
     </section>
@@ -1809,10 +1837,8 @@ nav a:hover { color: var(--aqua); }
     window.addEventListener('pageshow', syncDraftHeader);
     syncDraftHeader();
 
-    (() => {
-      const card = document.getElementById('service-landing');
+    document.querySelectorAll('.service-works-card').forEach(card => {
       const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-      if (!card) return;
 
       let frame = 0;
       let touchId = null;
@@ -1860,7 +1886,7 @@ nav a:hover { color: var(--aqua); }
       });
       card.addEventListener('pointercancel', resetReflection);
       reducedMotion.addEventListener('change', resetReflection);
-    })();
+    });
 
     const outlinedTitle = document.getElementById('presentation-title');
     outlinedTitle.dataset.outlineText = outlinedTitle.textContent.trim();

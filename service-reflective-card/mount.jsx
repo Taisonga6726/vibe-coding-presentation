@@ -2,10 +2,7 @@ import { useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import ReflectiveCard from './ReflectiveCard';
 
-const host = document.getElementById('service-01-reflection');
-const card = host?.closest('article');
-
-function ServiceReflection() {
+function ServiceReflection({host, card}) {
   useEffect(() => {
     const surface = host.querySelector('.reflective-card');
     const canvas = surface?.querySelector('canvas');
@@ -41,7 +38,7 @@ function ServiceReflection() {
       controller.abort();
       card.classList.remove('has-original-reflection');
     };
-  }, []);
+  }, [host, card]);
 
   return (
     <ReflectiveCard
@@ -64,4 +61,16 @@ function ServiceReflection() {
   );
 }
 
-if (card) createRoot(host).render(<ServiceReflection />);
+if ('IntersectionObserver' in window) {
+  const reflections = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const host = entry.target;
+      reflections.unobserve(host);
+      const card = host.closest('.service-works-card');
+      if (card) createRoot(host).render(<ServiceReflection host={host} card={card} />);
+    }
+  }, {rootMargin: '160px 0px'});
+
+  for (const host of document.querySelectorAll('.service-reflection')) reflections.observe(host);
+}
