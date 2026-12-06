@@ -1,0 +1,85 @@
+.legal-footer {
+  margin-block-start: clamp(24px, 3vw, 40px);
+  padding: clamp(16px, 2.2vw, 26px) clamp(14px, 2.5vw, 30px);
+  color: #edf8f7;
+  text-shadow: 0 1px 4px #034652;
+  font-size: .9rem;
+  line-height: 1.55;
+  text-align: center;
+}
+
+#contact .contact-motto { color: #ffe19c; }
+
+.contact-motto + .legal-footer {
+  margin-block-start: clamp(36px, 4vw, 58px);
+}
+
+.legal-footer p { margin: 0 auto; max-width: 90ch; }
+.legal-footer p + p { margin-block-start: 6px; }
+.legal-footer-copyright { font-weight: 700; }
+
+.legal-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 clamp(14px, 2vw, 24px);
+  margin-block-start: 6px;
+}
+
+.legal-footer-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  max-width: 100%;
+  color: #baf7ee;
+  white-space: normal;
+  text-wrap: balance;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.legal-footer-links a:hover { color: #ffe3a6; }
+.legal-footer-links a:focus-visible {
+  outline: 2px solid #9ff4eb;
+  outline-offset: 3px;
+}
+
+.legal-document a:focus-visible {
+  outline: 2px solid #075462;
+  outline-offset: 3px;
+}
+
+.legal-document {
+  margin: 0;
+  background: #f8f2e7;
+  color: #17383a;
+  font: 1rem/1.65 "Segoe UI", Arial, sans-serif;
+}
+
+.legal-document main {
+  width: min(780px, calc(100% - 36px));
+  margin-inline: auto;
+  padding-block: clamp(24px, 5vw, 54px);
+}
+
+.legal-document h1 {
+  margin: 18px 0 14px;
+  color: #053d46;
+  font: 400 clamp(1.9rem, 5vw, 3.15rem)/1.12 Georgia, serif;
+  overflow-wrap: break-word;
+}
+
+.legal-document h2 { margin: 1.5em 0 .4em; color: #053d46; font-size: 1.15rem; }
+.legal-document p { margin: 0 0 .8em; overflow-wrap: break-word; }
+.legal-document a { color: #075462; text-underline-offset: .2em; }
+.legal-document .draft {
+  padding: 9px 14px;
+  border-inline-start: 3px solid #a52160;
+  background: #fffbf2;
+  font-weight: 650;
+}
+
+@media (max-width: 560px) {
+  .legal-footer-links { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; }
+}

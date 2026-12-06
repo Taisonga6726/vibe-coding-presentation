@@ -38,7 +38,7 @@ html { scroll-padding-top: 96px; }
 
 body {
   margin: 0;
-  padding-bottom: clamp(185px, 17vw, 244px);
+  padding-bottom: clamp(14px, 2.2vw, 32px);
   color: var(--text);
   isolation: isolate;
   background: radial-gradient(ellipse at 70% 27%, #0b5967, var(--site-background) 68%) fixed;
@@ -1380,8 +1380,33 @@ nav a:hover { color: var(--aqua); }
   .service-works-link::after { animation: none; --slide-light-angle: 115deg; }
 }
 
-.contact { text-align: center; }
+.contact { text-align: center; padding-block-end: 10px; }
 .contact-intro, .contact-motto { margin-inline: auto; }
+#contact-title, #contact-directions-title { color: #ffe19c; }
+.contact-intro { text-wrap: balance; }
+.contact-business-card {
+  width: min(100%, 1060px);
+  height: auto;
+  margin: clamp(20px, 3vw, 36px) auto 0;
+  mask-image:
+    linear-gradient(90deg, transparent, #0005 1.6%, #000e 3.8%, #000 6%, #000 94%, #000e 96.2%, #0005 98.4%, transparent),
+    linear-gradient(180deg, transparent, #0004 3%, #000c 8%, #000 13%, #000 92.5%, #000d 95.5%, #0004 98.5%, transparent);
+  mask-composite: intersect;
+}
+.contact-cta { margin-top: clamp(24px, 3vw, 38px); }
+.contact-cta .service-works-link {
+  box-shadow: inset 0 2px 4px #bbfff379, inset 0 -3px 6px #00343b99,
+    0 6px 0 #023941, -10px 10px 16px #f5d4875c, -5px 16px 25px #001b2288;
+}
+.contact-cta .service-works-link:active {
+  box-shadow: inset 0 2px 4px #bbfff379, inset 0 -3px 6px #00343b99,
+    0 3px 0 #023941, -6px 6px 11px #f5d48745, -2px 10px 15px #001b2280;
+}
+.contact-cta .service-works-link:focus-visible { outline-color: var(--aqua); }
+.contact-cta + .contact-icons { margin-top: 18px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .contact-cta .service-works-link:hover > [aria-hidden] { transform: translateY(3px); }
+}
 .contact-directions ul {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -1487,6 +1512,7 @@ nav a:hover { color: var(--aqua); }
 [data-icon-frame="gem"] .direction-icon--video { --gem-icon-offset: 7% 6%; }
 
   </style>
+  <link rel="stylesheet" href="legal/legal.css">
 </head>
 <body>
   <header class="site-header">
@@ -1499,6 +1525,7 @@ nav a:hover { color: var(--aqua); }
         <a href="#intro" aria-current="page">Главная</a>
         <a href="#business">Для бизнеса</a>
         <a href="#directions">Услуги</a>
+        <a href="works.html">Портфолио</a>
         <a href="#services">Стоимость</a>
         <a href="#contact">Контакты</a>
       </nav>
@@ -1791,7 +1818,10 @@ nav a:hover { color: var(--aqua); }
   </main>
   <footer class="wrap section contact" id="contact" aria-labelledby="contact-title">
     <h2 id="contact-title">Обсудим ваш проект</h2>
-    <p class="contact-intro">Расскажите, какой сайт или инструмент вам нужен и для кого. Обсудим идею, стиль и состав работ.</p>
+    <p class="contact-intro"><strong>От вашей идеи до готового цифрового продукта.</strong><br> Расскажите о ваших целях и задачах. Вместе определим формат цифрового решения, функциональность и визуальную концепцию с учётом специфики вашего бизнеса. Объём работ, сроки, стоимость и условия сотрудничества согласовываются индивидуально.</p>
+    <img class="contact-business-card" src="assets/contact-business-card-teal.png"
+      alt="Визитка Тани Гайдук, специалиста по работе с ИИ. Создаю сайты, интерфейсы и digital-проекты."
+      width="1659" height="948" loading="lazy" decoding="async">
     <section class="contact-directions" aria-labelledby="contact-directions-title">
       <h3 id="contact-directions-title">Дополнительные направления</h3>
       <ul>
@@ -1803,13 +1833,28 @@ nav a:hover { color: var(--aqua); }
         <li><a href="https://taisonga6726.github.io/ai-video-presentation/"><span class="direction-icon direction-icon--video" aria-hidden="true"></span><span>Нейровидео</span></a></li>
       </ul>
     </section>
-    <div class="contact-icons">
+    <div class="contact-cta">
+      <a class="service-works-link" href="#project-contacts">
+        Обсудить проект <span aria-hidden="true">↓</span>
+      </a>
+    </div>
+    <div class="contact-icons" id="project-contacts" role="group" aria-label="Способы связи" tabindex="-1">
       <a href="https://t.me/taisonga"><span class="contact-glyph contact-glyph--telegram" aria-hidden="true"></span><span>Telegram</span></a>
       <a href="https://max.ru/id651100512203_biz"><span class="contact-glyph contact-glyph--max" aria-hidden="true"></span><span>MAX</span></a>
       <a href="https://vk.com/taisonga"><span class="contact-glyph contact-glyph--vk" aria-hidden="true"></span><span>ВКонтакте</span></a>
       <a href="mailto:art6726_taisonga@vk.com"><span class="contact-glyph contact-glyph--mail" aria-hidden="true"></span><span>E-mail</span></a>
     </div>
     <p class="contact-motto">Эстетика · Технологии · Практика · Вдохновение · Ваш результат</p>
+    <div class="legal-footer" id="legal-footer">
+      <p class="legal-footer-copyright">© 2026 ИП Гайдук Татьяна Михайловна. Авторские права защищены.</p>
+      <p>Скачивание, копирование, распространение и повторное размещение материалов сайта без разрешения правообладателя запрещены, кроме случаев, прямо предусмотренных законом.</p>
+      <nav class="legal-footer-links" aria-label="Правовые документы">
+        <a href="legal/privacy.html">Политика конфиденциальности</a>
+        <a href="legal/consent.html">Согласие на обработку персональных данных</a>
+        <a href="legal/cookies.html">Политика использования cookie</a>
+        <a href="legal/offer.html">Оферта</a>
+      </nav>
+    </div>
   </footer>
 <div id="splash-cursor-root" aria-hidden="true"
   data-sim-resolution="128"

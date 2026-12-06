@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-icon-frame="gem">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,8 +7,9 @@
   <meta name="theme-color" content="#007e8f">
   <title>Примеры работ · Таня Гайдук</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="legal/legal.css">
 </head>
-<body>
+<body class="portfolio-page">
   <header class="site-header">
     <a class="brand-banner-link" hidden href="index.html#intro" aria-label="Искусство технологий — на главную">
       <img class="brand-banner" src="assets/brand-banner.png" width="1536" height="219"
@@ -21,7 +22,10 @@
       </a>
       <nav aria-label="Основная навигация">
         <a href="index.html#intro">Главная</a>
-        <a href="works.html" aria-current="page">Примеры работ</a>
+        <a href="index.html#business">Для бизнеса</a>
+        <a href="index.html#directions">Услуги</a>
+        <a href="works.html" aria-current="page">Портфолио</a>
+        <a href="index.html#services">Стоимость</a>
         <a href="#contact">Контакты</a>
       </nav>
     </div>
@@ -30,33 +34,144 @@
     <section class="wrap chapter works-page" aria-labelledby="works-title">
       <div class="chapter-lead">
         <h1 id="works-title">Примеры работ</h1>
-        <p>Сайты и инструменты, которые можно открыть и посмотреть в действии.</p>
+        <p>Примеры сайтов, интерактивных инструментов и цифровых прототипов, созданных с помощью вайб-кодинга.</p>
       </div>
-      <div class="direction-list">
-        <article class="landing-card case-card" id="custdev">
-          <h2>CustDev Navigator</h2>
-          <p>Я собрала навигатор для интервью, чтобы держать под рукой вопросы, фиксировать ответы и собирать заметки в отчёт. В демоверсии можно попробовать сценарий на примере.</p>
-          <a class="button primary" href="https://taisonga6726.github.io/custdev-navigator-demo/">Попробовать демо</a>
-        </article>
-        <article class="landing-card case-card" id="ai-bots">
-          <h2>Лендинг AI-ботов</h2>
-          <p>Я собрала страницу о разработке AI-помощников. Примеры задач и демочат с заранее заданными сценариями показывают, как может выглядеть общение с помощником.</p>
-          <a class="button primary" href="https://taisonga6726.github.io/ai-business-assistants-landing/">Открыть лендинг</a>
-        </article>
-        <article class="landing-card case-card" id="neurovideo">
-          <h2>«AI-видео моего проекта»</h2>
-          <p>Я создала двухстраничную презентацию направления нейровидео. На главной представлены услуги, а на отдельной странице — восемь кейсов с обложками и видеоплеерами.</p>
+      <div class="portfolio-cases">
+        <article class="landing-card case-card portfolio-case" id="neurovideo" aria-labelledby="neurovideo-title">
+          <p class="case-number">Кейс 1</p>
+          <h2 id="neurovideo-title">Сайт-портфолио «AI-видео моего проекта»</h2>
+          <p class="portfolio-case-type">Сайты, лендинги и портфолио · Авторский проект</p>
+          <p><strong>Для кого.</strong> Предприниматели и эксперты, которые знакомятся с услугами по нейровидео.</p>
+          <p><strong>Задача.</strong> Собрать услуги, цены и примеры работ на одном сайте.</p>
+          <p><strong>Что сделано.</strong> На главной представлены услуги и цены, на отдельной странице — восемь кейсов с обложками и видеоплеерами.</p>
+          <p><strong>Результат.</strong> Посетитель может перейти от описания услуги к примерам работ.</p>
+          <figure class="portfolio-demo">
+            <video controls playsinline preload="none" poster="assets/demos/neurovideo-site.jpg" aria-label="Обзор сайта-портфолио">
+              <source src="assets/demos/neurovideo-site.mp4" type="video/mp4">
+            </video>
+            <figcaption>Обзор сайта-портфолио</figcaption>
+          </figure>
           <a class="button primary" href="https://taisonga6726.github.io/ai-video-presentation/">Открыть сайт</a>
         </article>
+        <article class="landing-card case-card portfolio-case" id="service-catalog" aria-labelledby="service-catalog-title">
+          <p class="case-number">Кейс 2</p>
+          <h2 id="service-catalog-title">Каталог «Полезные сервисы»</h2>
+          <p class="portfolio-case-type">Интерактивные каталоги и цифровые витрины · Учебный проект</p>
+          <p><strong>Для кого.</strong> Пользователи, которым нужна подборка онлайн-сервисов.</p>
+          <p><strong>Задача.</strong> Представить сервисы в едином каталоге.</p>
+          <p><strong>Что сделано.</strong> Собрана веб-страница с карточками сервисов.</p>
+          <p><strong>Результат.</strong> Подборку можно просмотреть в браузере.</p>
+          <figure class="portfolio-demo">
+            <video controls playsinline preload="none" poster="assets/demos/service-catalog.jpg" aria-label="Демонстрация каталога">
+              <source src="assets/demos/service-catalog.mp4" type="video/mp4">
+            </video>
+            <figcaption>Демонстрация каталога</figcaption>
+          </figure>
+        </article>
+        <article class="landing-card case-card portfolio-case" id="visual-calculator" aria-labelledby="visual-calculator-title">
+          <p class="case-number">Кейс 3</p>
+          <h2 id="visual-calculator-title">Калькулятор стоимости AI-визуала</h2>
+          <p class="portfolio-case-type">Квизы, формы, тесты и онлайн-калькуляторы · Учебный проект</p>
+          <p><strong>Для кого.</strong> Пользователи, которым нужен предварительный расчёт стоимости AI-визуала.</p>
+          <p><strong>Задача.</strong> Показать расчёт стоимости в интерактивной форме.</p>
+          <p><strong>Что сделано.</strong> Создан веб-калькулятор с полями для ввода параметров и выводом суммы.</p>
+          <p><strong>Результат.</strong> Пользователь видит расчёт по выбранным параметрам.</p>
+          <figure class="portfolio-demo">
+            <video controls playsinline preload="none" poster="assets/demos/visual-calculator.jpg" aria-label="Демонстрация калькулятора">
+              <source src="assets/demos/visual-calculator.mp4" type="video/mp4">
+            </video>
+            <figcaption>Демонстрация калькулятора</figcaption>
+          </figure>
+        </article>
+        <article class="landing-card case-card portfolio-case" id="web-presentation" aria-labelledby="web-presentation-title">
+          <p class="case-number">Кейс 4</p>
+          <h2 id="web-presentation-title">Веб-презентация проекта Александры Брагинской</h2>
+          <p class="portfolio-case-type">Цифровые документы и интерактивные презентации · Учебный проект</p>
+          <p><strong>Для кого.</strong> Зрители, знакомящиеся с проектом Александры Брагинской.</p>
+          <p><strong>Задача.</strong> Представить материалы проекта в формате веб-презентации.</p>
+          <p><strong>Что сделано.</strong> Материалы собраны в презентацию, которую можно просматривать в браузере.</p>
+          <p><strong>Результат.</strong> В демонстрации видны оформление и последовательность просмотра материалов.</p>
+          <figure class="portfolio-demo">
+            <video controls playsinline preload="none" poster="assets/demos/web-presentation.jpg" aria-label="Демонстрация веб-презентации">
+              <source src="assets/demos/web-presentation.mp4" type="video/mp4">
+            </video>
+            <figcaption>Демонстрация веб-презентации</figcaption>
+          </figure>
+        </article>
+        <article class="landing-card case-card portfolio-case" id="custdev" aria-labelledby="custdev-title">
+          <p class="case-number">Кейс 5</p>
+          <h2 id="custdev-title">CustDev Navigator</h2>
+          <p class="portfolio-case-type">Веб-сервисы и приложения · Демонстрационный проект</p>
+          <p><strong>Для кого.</strong> Специалисты, которые проводят интервью и систематизируют ответы.</p>
+          <p><strong>Задача.</strong> Собрать вопросы, ответы и заметки интервью в одном инструменте.</p>
+          <p><strong>Что сделано.</strong> Навигатор помогает держать вопросы под рукой, фиксировать ответы и собирать заметки в отчёт.</p>
+          <p><strong>Результат.</strong> В демоверсии можно попробовать сценарий интервью на примере.</p>
+          <figure class="portfolio-demo">
+            <video controls playsinline preload="none" poster="assets/demos/custdev.jpg" aria-label="Демонстрация навигатора интервью">
+              <source src="assets/demos/custdev.mp4" type="video/mp4">
+            </video>
+            <figcaption>Демонстрация навигатора интервью</figcaption>
+          </figure>
+          <a class="button primary" href="https://taisonga6726.github.io/custdev-navigator-demo/">Попробовать демо</a>
+        </article>
+        <article class="landing-card case-card portfolio-case" id="ai-bots" aria-labelledby="ai-bots-title">
+          <p class="case-number">Кейс 6</p>
+          <h2 id="ai-bots-title">Демочат на лендинге AI-ботов</h2>
+          <p class="portfolio-case-type">Демо-студии и цифровые прототипы · Демонстрационный проект</p>
+          <p><strong>Для кого.</strong> Предприниматели и команды, которые знакомятся с возможностями AI-помощников.</p>
+          <p><strong>Задача.</strong> Показать, как может выглядеть диалог с помощником.</p>
+          <p><strong>Что сделано.</strong> В лендинг встроен демочат с выбором сферы и заранее подготовленными сценариями ответов.</p>
+          <p><strong>Результат.</strong> Интерактивный прототип показывает примеры диалогов на готовых сценариях.</p>
+          <figure class="portfolio-demo">
+            <video controls playsinline preload="none" poster="assets/demos/ai-bots.jpg" aria-label="Обзор лендинга с демочатом">
+              <source src="assets/demos/ai-bots.mp4" type="video/mp4">
+            </video>
+            <figcaption>Обзор лендинга с демочатом</figcaption>
+          </figure>
+          <a class="button primary" href="https://taisonga6726.github.io/ai-business-assistants-landing/">Открыть лендинг</a>
+        </article>
       </div>
+      <a class="portfolio-back" href="index.html#intro">← На главную</a>
     </section>
   </main>
   <footer class="wrap section contact" id="contact" aria-labelledby="contact-title">
-    <h2 id="contact-title">Обсудим задачу</h2>
-    <div class="contact-links">
-      <a href="https://t.me/taisonga">Telegram</a>
-      <a href="https://max.ru/id651100512203_biz">MAX</a>
-      <a href="mailto:art6726_taisonga@vk.com">E-mail</a>
+    <h2 id="contact-title">Обсудим ваш проект</h2>
+    <p class="contact-intro"><strong>От вашей идеи до готового цифрового продукта.</strong><br> Расскажите о ваших целях и задачах. Вместе определим формат цифрового решения, функциональность и визуальную концепцию с учётом специфики вашего бизнеса. Объём работ, сроки, стоимость и условия сотрудничества согласовываются индивидуально.</p>
+    <img class="contact-business-card" src="assets/contact-business-card-teal.png"
+      alt="Визитка Тани Гайдук, специалиста по работе с ИИ. Создаю сайты, интерфейсы и digital-проекты."
+      width="1659" height="948" loading="lazy" decoding="async">
+    <section class="contact-directions" aria-labelledby="contact-directions-title">
+      <h3 id="contact-directions-title">Дополнительные направления</h3>
+      <ul>
+        <li><span class="direction-icon direction-icon--design" aria-hidden="true"></span><span>AI-дизайн и визуалы</span></li>
+        <li><span class="direction-icon direction-icon--documents" aria-hidden="true"></span><span>Тексты и документы</span></li>
+        <li><span class="direction-icon direction-icon--automation" aria-hidden="true"></span><span>GPT-плагины и автоматизация</span></li>
+        <li><span class="direction-icon direction-icon--analysis" aria-hidden="true"></span><span>Анализ интервью и цифровые решения</span></li>
+        <li><span class="direction-icon direction-icon--music" aria-hidden="true"></span><span>AI-музыка и озвучка</span></li>
+        <li><a href="https://taisonga6726.github.io/ai-video-presentation/"><span class="direction-icon direction-icon--video" aria-hidden="true"></span><span>Нейровидео</span></a></li>
+      </ul>
+    </section>
+    <div class="contact-cta">
+      <a class="service-works-link" href="#project-contacts">
+        Обсудить проект <span aria-hidden="true">↓</span>
+      </a>
+    </div>
+    <div class="contact-icons" id="project-contacts" role="group" aria-label="Способы связи" tabindex="-1">
+      <a href="https://t.me/taisonga"><span class="contact-glyph contact-glyph--telegram" aria-hidden="true"></span><span>Telegram</span></a>
+      <a href="https://max.ru/id651100512203_biz"><span class="contact-glyph contact-glyph--max" aria-hidden="true"></span><span>MAX</span></a>
+      <a href="https://vk.com/taisonga"><span class="contact-glyph contact-glyph--vk" aria-hidden="true"></span><span>ВКонтакте</span></a>
+      <a href="mailto:art6726_taisonga@vk.com"><span class="contact-glyph contact-glyph--mail" aria-hidden="true"></span><span>E-mail</span></a>
+    </div>
+    <p class="contact-motto">Эстетика · Технологии · Практика · Вдохновение · Ваш результат</p>
+    <div class="legal-footer" id="legal-footer">
+      <p class="legal-footer-copyright">© 2026 ИП Гайдук Татьяна Михайловна. Авторские права защищены.</p>
+      <p>Скачивание, копирование, распространение и повторное размещение материалов сайта без разрешения правообладателя запрещены, кроме случаев, прямо предусмотренных законом.</p>
+      <nav class="legal-footer-links" aria-label="Правовые документы">
+        <a href="legal/privacy.html">Политика конфиденциальности</a>
+        <a href="legal/consent.html">Согласие на обработку персональных данных</a>
+        <a href="legal/cookies.html">Политика использования cookie</a>
+        <a href="legal/offer.html">Оферта</a>
+      </nav>
     </div>
   </footer>
 <div id="splash-cursor-root" aria-hidden="true"
