@@ -13,6 +13,7 @@
     document.documentElement.dataset.iconFrame =
       directionFrame === 'pearl' || directionFrame === 'ring' ? directionFrame : 'gem';
   </script>
+  <link rel="stylesheet" href="service-reflective-card/dist/mount.css">
   <style>
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
 
@@ -1015,13 +1016,14 @@ nav a:hover { color: var(--aqua); }
 .brand-banner-link[hidden] { display: none; }
 .landing-card {
   --card-light: var(--aqua);
+  --card-polish: linear-gradient(122deg, #fffdf49c 0%, transparent 22%, #f8f3e955 28%, #fffefaed 34%,
+      #f4ede582 38%, transparent 46% 70%, #fffcf68f 82%, transparent 92%);
   position: relative;
   color: #102f37;
   border: 1px solid var(--card-light);
   background:
     radial-gradient(ellipse at 10% 1%, #fffdf8ee 0%, #f5efe599 20%, transparent 53%),
-    linear-gradient(122deg, #fffdf49c 0%, transparent 22%, #f8f3e955 28%, #fffefaed 34%,
-      #f4ede582 38%, transparent 46% 70%, #fffcf68f 82%, transparent 92%),
+    var(--card-fixed-polish, var(--card-polish)),
     linear-gradient(144deg, #c8c1b5 0%, #e8e0d1 16%, #c7bfb1 32%, #ebe1cf 43%,
       #f7f1e6 53%, #bfb7ac 66%, #ded5c6 78%, #fbf7ef 87%, #c9c0b1 100%);
   box-shadow: inset 0 4px 8px #fffefaeb, inset 0 -8px 22px #91887b55,
@@ -1069,6 +1071,8 @@ nav a:hover { color: var(--aqua); }
   align-items: start;
   padding: clamp(24px, 3.9vw, 57px);
   width: 100%;
+}
+#directions > .chapter-lead, .landing-card.service-slide {
   max-width: 1140px;
   margin-inline: auto;
 }
@@ -1093,6 +1097,7 @@ nav a:hover { color: var(--aqua); }
 }
 .service-slide.landing-card p, .service-slide .service-facts { color: #102f37; }
 .service-slide .service-number, .service-slide .service-facts dt { color: #6f1542; }
+#service-landing .service-number { color: #6f1542; }
 .service-slide .service-demo dt { color: #053d46; }
 .service-slide h3 { font-size: clamp(2rem, 4.3vw, 3.7rem); line-height: 1.08; text-wrap: balance; }
 .service-slide .service-lead { font-size: clamp(1rem, 1.7vw, 1.25rem); }
@@ -1151,6 +1156,222 @@ nav a:hover { color: var(--aqua); }
 .demo-case summary { cursor: pointer; font-weight: 700; color: #075866; }
 .demo-case p { font-size: inherit; }
 .demo-case a { color: #075866; text-underline-offset: 3px; }
+
+#service-landing {
+  --card-fixed-polish: none;
+  isolation: isolate;
+  aspect-ratio: auto;
+  row-gap: clamp(16px, 2vw, 24px);
+  padding-block: clamp(20px, 2.8vw, 38px);
+}
+
+#service-01-reflection {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  opacity: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+#service-landing.has-original-reflection #service-01-reflection { opacity: .06; }
+#service-01-reflection .reflective-card__body { transform: none; }
+
+@property --service-sweep-position {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 44%;
+}
+
+#service-landing::before {
+  --service-sweep-position: var(--reflect-pass-x, 44%);
+  --service-glint-width: clamp(44px, 8vw, 96px);
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(122deg,
+    transparent calc(var(--service-sweep-position) - var(--service-glint-width)),
+    #fffdf526 calc(var(--service-sweep-position) - var(--service-glint-width) * .72),
+    #fffdf573 calc(var(--service-sweep-position) - var(--service-glint-width) * .34),
+    #fffdf5a6 var(--service-sweep-position),
+    #fffdf573 calc(var(--service-sweep-position) + var(--service-glint-width) * .34),
+    #fffdf526 calc(var(--service-sweep-position) + var(--service-glint-width) * .72),
+    transparent calc(var(--service-sweep-position) + var(--service-glint-width)));
+  opacity: .92;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #service-landing {
+    transform: perspective(1050px) rotateX(var(--reflect-tilt-x, 0deg))
+      rotateY(var(--reflect-tilt-y, 0deg)) translateZ(var(--reflect-lift, 0px));
+    transition: transform .38s ease-out, box-shadow .42s ease-out;
+  }
+
+  #service-landing::before { transition: opacity .25s ease, --service-sweep-position .18s ease-out; }
+  #service-landing.is-reflecting {
+    transition-duration: .16s, .28s;
+    box-shadow:
+      inset 0 4px 8px #fffefaeb, inset 0 -8px 22px #91887b55,
+      var(--reflect-shadow-x, 0px) var(--reflect-shadow-y, 24px) 42px #012e398c,
+      0 7px 14px #012e3940;
+  }
+  #service-landing.is-reflecting::before { opacity: 1; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #service-landing.is-reflecting::before {
+    animation: service-light-pass 1.45s ease-in-out;
+  }
+}
+
+@keyframes service-light-pass {
+  from { --service-sweep-position: -12%; }
+  to { --service-sweep-position: 112%; }
+}
+
+#service-landing .service-facts {
+  --service-fact-gap: clamp(14px, 1.5vw, 20px);
+  row-gap: var(--service-fact-gap);
+}
+
+@media (min-width: 651px) {
+  #service-landing .service-facts {
+    --service-column-gap: clamp(24px, 4vw, 56px);
+    display: flow-root;
+  }
+
+  #service-landing .service-facts > div {
+    width: calc((100% - var(--service-column-gap)) / 2);
+  }
+
+  #service-landing .service-facts > div:nth-child(odd) {
+    float: left;
+    clear: left;
+  }
+
+  #service-landing .service-facts > div:nth-child(even) {
+    float: right;
+    clear: right;
+  }
+
+  #service-landing .service-facts > div:nth-child(n + 3) {
+    margin-block-start: var(--service-fact-gap);
+  }
+
+  #service-landing .service-facts > div:not(.service-works) > dd {
+    text-wrap: balance;
+  }
+}
+
+#service-landing .service-facts > div:not(.service-works) > dd {
+  font-size: clamp(1rem, 1.25vw, 1.06rem);
+}
+
+.service-demo.service-works {
+  align-self: center;
+  width: 100%;
+}
+
+.service-works dd {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+}
+
+.service-works-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.service-works-link {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.4vw, 18px);
+  max-width: 100%;
+  min-height: 54px;
+  padding: 12px clamp(16px, 2.4vw, 29px);
+  border: 1px solid #caa35b;
+  border-radius: 16px;
+  background: linear-gradient(168deg, #238388, #087279 48%, #00464f);
+  color: #fff;
+  box-shadow: inset 0 2px 4px #bbfff379, inset 0 -3px 6px #00343b99,
+    0 5px 0 #03414a, 0 14px 19px #00333766;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  text-shadow: 0 1px 2px #00343b;
+  transition: transform .24s ease, box-shadow .24s ease;
+}
+
+.service-works-link::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 2px;
+  border-radius: inherit;
+  background: linear-gradient(110deg, transparent 30%, #a9fff333 48%, transparent 66%);
+  background-position: 120% 0;
+  background-size: 250% 100%;
+  pointer-events: none;
+  transition: background-position .55s ease;
+}
+
+.service-works-link::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 2px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--slide-light-angle),
+    transparent 0deg 255deg, #d4af3766 295deg, #ffd775 330deg, #fff5d2 346deg,
+    #d4af37 356deg, transparent 360deg);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: slide-light-orbit 5s linear infinite;
+}
+
+.service-works-link > [aria-hidden] { transition: transform .24s ease; }
+
+@media (hover: hover) {
+  .service-works-link:hover { transform: translateY(-4px); }
+  .service-works-link:hover::before { background-position: -30% 0; }
+  .service-works-link:hover > [aria-hidden] { transform: translateX(4px); }
+}
+
+.service-works-link:focus-visible {
+  outline: 3px solid #034652;
+  outline-offset: 5px;
+}
+
+.service-works-link:active {
+  transform: translateY(3px);
+  box-shadow: inset 0 2px 4px #bbfff379, inset 0 -3px 6px #00343b99,
+    0 2px 0 #03414a, 0 7px 10px #00333766;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-works-link, .service-works-link::before, .service-works-link > [aria-hidden] {
+    transform: none;
+    transition: none;
+  }
+  .service-works-link:hover, .service-works-link:active,
+  .service-works-link:hover > [aria-hidden] { transform: none; }
+  .service-works-link::after { animation: none; --slide-light-angle: 115deg; }
+}
 
 .contact { text-align: center; }
 .contact-intro, .contact-motto { margin-inline: auto; }
@@ -1376,23 +1597,24 @@ nav a:hover { color: var(--aqua); }
       <div class="chapter-lead"><h2 id="directions-title">Услуги по вайб-кодингу</h2></div>
       <div class="service-slides">
         <article class="landing-card direction-card service-slide" id="service-landing" aria-labelledby="service-landing-title">
+          <div id="service-01-reflection" aria-hidden="true"></div>
           <header class="service-slide-header">
             <p class="service-number">Услуга 01</p>
-            <h3 id="service-landing-title">Лендинги и промо-страницы</h3>
-            <p class="service-lead">Понятная страница для одного продукта, услуги или запуска.</p>
+            <h3 id="service-landing-title">Сайты, лендинги и портфолио</h3>
+            <p class="service-lead">Профессиональное представление бизнеса, продуктов, услуг и личных брендов в цифровой среде.</p>
           </header>
           <dl class="service-facts">
-            <div><dt>Для кого</dt><dd>Предприниматели, эксперты, студии и небольшие команды.</dd></div>
-            <div><dt>Для чего</dt><dd>Чтобы представить предложение и дать посетителю понятный следующий шаг.</dd></div>
-            <div><dt>Задача</dt><dd>Выделить главное, ответить на вопросы и подвести к заявке или контакту.</dd></div>
-            <div><dt>Что создаю</dt><dd>Структуру и оформление страницы, блоки с преимуществами и примерами, кнопки и форму по задаче.</dd></div>
-            <div><dt>Что получает заказчик</dt><dd>Готовую страницу для компьютера и телефона. После согласования публикации — ссылку на сайт.</dd></div>
-            <div class="service-demo">
-              <dt id="demo-landing">Лендинг AI-ботов</dt>
+            <div><dt>Для кого</dt><dd>Предприниматели, компании малого и среднего бизнеса, производители, товарные бренды, эксперты, консультанты, творческие специалисты и образовательные проекты.</dd></div>
+            <div><dt>Для чего</dt><dd>Для продвижения продуктов и услуг, запуска рекламных кампаний, развития личных и корпоративных брендов, демонстрации профессиональных компетенций и привлечения потенциальных клиентов.</dd></div>
+            <div><dt>Задача</dt><dd>Раскрыть ценность коммерческого предложения, сформировать доверие к компании или специалисту, выстроить пользовательский сценарий от знакомства с продуктом до целевого действия.</dd></div>
+            <div><dt>Что создаю</dt><dd>Сайты-визитки, лендинги, промостраницы, персональные сайты и интерактивные портфолио. Разрабатываю маркетинговую структуру, контент, индивидуальный дизайн, навигацию и согласованную функциональность.</dd></div>
+            <div><dt>Что получает заказчик</dt><dd>Готовый веб-ресурс с индивидуальным дизайном, профессиональным контентом и функциональностью, соответствующей задачам бизнеса. Адаптацию под компьютер и мобильные устройства, ссылку на опубликованный проект.</dd></div>
+            <div class="service-demo service-works">
+              <dt class="service-works-label">Примеры работ</dt>
               <dd>
-                <video controls playsinline preload="none" poster="assets/demos/ai-bots.jpg" aria-labelledby="demo-landing">
-                  <source src="assets/demos/ai-bots.mp4" type="video/mp4">
-                </video>
+                <a class="service-works-link" href="works.html">
+                  Посмотреть работы <span aria-hidden="true">→</span>
+                </a>
               </dd>
             </div>
           </dl>
@@ -1579,12 +1801,66 @@ nav a:hover { color: var(--aqua); }
   <canvas id="splash-cursor-canvas"></canvas>
 </div>
 <script src="js/splash-cursor.js"></script>
+<script defer src="service-reflective-card/dist/mount.js"></script>
   <script>
     const draftHeader = document.querySelector('.site-header');
     const syncDraftHeader = () => draftHeader.classList.toggle('is-scrolled', window.scrollY > 0);
     window.addEventListener('scroll', syncDraftHeader, { passive: true });
     window.addEventListener('pageshow', syncDraftHeader);
     syncDraftHeader();
+
+    (() => {
+      const card = document.getElementById('service-landing');
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      if (!card) return;
+
+      let frame = 0;
+      let touchId = null;
+
+      function resetReflection() {
+        cancelAnimationFrame(frame);
+        touchId = null;
+        card.classList.remove('is-reflecting');
+        for (const property of ['pass-x', 'tilt-x', 'tilt-y', 'lift', 'shadow-x', 'shadow-y']) {
+          card.style.removeProperty(`--reflect-${property}`);
+        }
+      }
+
+      function moveReflection(event) {
+        const touch = event.pointerType === 'touch';
+        if (reducedMotion.matches || (touch && event.pointerId !== touchId)) return;
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          const rect = card.getBoundingClientRect();
+          const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+          const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+          const strength = touch ? .58 : 1;
+          const across = rect.width * .85;
+          const down = rect.height * .53;
+          const light = 100 * (x * across + y * down) / (across + down);
+          card.style.setProperty('--reflect-pass-x', `${light.toFixed(1)}%`);
+          card.style.setProperty('--reflect-tilt-x', `${((y - .5) * 10 * strength).toFixed(2)}deg`);
+          card.style.setProperty('--reflect-tilt-y', `${((.5 - x) * 14 * strength).toFixed(2)}deg`);
+          card.style.setProperty('--reflect-lift', touch ? '4px' : '10px');
+          card.style.setProperty('--reflect-shadow-x', `${((.5 - x) * 28 * strength).toFixed(1)}px`);
+          card.style.setProperty('--reflect-shadow-y', `${(24 + (.5 - y) * 16 * strength).toFixed(1)}px`);
+          card.classList.add('is-reflecting');
+        });
+      }
+
+      card.addEventListener('pointermove', moveReflection, { passive: true });
+      card.addEventListener('pointerdown', event => {
+        if (event.pointerType !== 'touch' || !event.isPrimary || reducedMotion.matches) return;
+        touchId = event.pointerId;
+        moveReflection(event);
+      }, { passive: true });
+      card.addEventListener('pointerleave', resetReflection);
+      card.addEventListener('pointerup', event => {
+        if (event.pointerId === touchId) resetReflection();
+      });
+      card.addEventListener('pointercancel', resetReflection);
+      reducedMotion.addEventListener('change', resetReflection);
+    })();
 
     const outlinedTitle = document.getElementById('presentation-title');
     outlinedTitle.dataset.outlineText = outlinedTitle.textContent.trim();
